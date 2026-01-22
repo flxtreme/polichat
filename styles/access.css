@@ -140,3 +140,11 @@ button {
 }
 
 @media (max-width: 520px) { body { padding: 22px; } .panel { padding: 26px 24px; } }
+@media (max-width: 720px) {
+  .dashboard-container, .reflection-container {
+    padding: 24px 8px 28px 8px !important;
+    margin: 18px 0 !important;
+    border-radius: 16px !important;
+  }
+}
+

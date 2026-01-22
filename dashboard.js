@@ -3,14 +3,14 @@ document.addEventListener('DOMContentLoaded', () => {
     C: 'Clarity',
     D: 'Directness',
     P: 'Politeness',
-    CL: 'Confidence Level'
+    CL: 'Clearness'
   };
 
   const INDICATOR_FOCUS_TEXT = {
     C: 'Focus on structuring your thoughts more clearly in future scenarios.',
     D: 'Focus on stating your purpose clearly in the next scenarios.',
     P: 'Focus on maintaining respect while expressing your views.',
-    CL: 'Focus on expressing confidence in your responses.'
+    CL: 'Focus on expressing clearness in your responses.'
   };
 
   async function loadDashboard() {
@@ -71,9 +71,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     indicatorDiv.innerHTML = Object.keys(INDICATOR_NAMES).map(key => {
       const isLowest = key === lowestKey;
-      const dash = (percentages[key] / 100) * circumference;
-      const dashOffset = circumference - dash;
-
+      const percent = percentages[key];
+      const progress = (percent / 100) * circumference;
+      // stroke-dasharray: progress, remainder; stroke-dashoffset: 0
       return `
         <div class="indicator-card-item ${isLowest ? 'lowest' : ''}">
           <svg viewBox="0 0 50 50" class="indicator-svg">
@@ -83,10 +83,10 @@ document.addEventListener('DOMContentLoaded', () => {
               cy="25"
               r="${radius}"
               class="progress"
-              style="stroke-dasharray:${dash} ${circumference}; stroke-dashoffset:${dashOffset};"
+              style="stroke-dasharray:${progress} ${circumference - progress}; stroke-dashoffset:0;"
             />
           </svg>
-          <div class="indicator-value">${percentages[key]}%</div>
+          <div class="indicator-value">${percent}%</div>
           <div class="indicator-label">${INDICATOR_NAMES[key]}</div>
         </div>
       `;
