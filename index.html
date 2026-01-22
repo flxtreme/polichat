@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>PoliChat | Login</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="./styles/access.css">
+</head>
+<body>
+	<section class="panel" aria-labelledby="login-heading">
+		<h1 id="login-heading">Sign in to PoliChat</h1>
+		<p>Enter your credentials to access PoliChat. Your data is stored locally in your browser.</p>
+		<form id="login-form">
+			<div>
+				<label for="email">Email</label>
+				<input id="email" name="email" type="email" placeholder="Email address" required aria-required="true" />
+			</div>
+			<div>
+				<label for="password">Password</label>
+				<input id="password" name="password" type="password" placeholder="Password" required aria-required="true" />
+			</div>
+			<div class="actions">
+				<button class="cta" type="submit">Sign In</button>
+				<button class="ghost" type="button" id="go-register">Register</button>
+			</div>
+		</form>
+		<div class="secondary" aria-live="polite">
+			Don't have an account? Register to get started.
+		</div>
+	</section>
+
+	<script type="module" src="./login.js"></script>
+	<script>
+		document.getElementById("go-register").addEventListener("click", () => {
+			window.location.href = "./register.html";
+		});
+	</script>
+</body>
+</html>

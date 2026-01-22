@@ -1,0 +1,56 @@
+:root {
+  --bg: linear-gradient(145deg, #0f172a, #0b2340);
+  --card: #0f172a;
+  --muted: #9fb3c8;
+  --accent: #f97316;
+  --accent-2: #06b6d4;
+  --text: #e2e8f0;
+  --shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
+  --radius: 18px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Space Grotesk", "Manrope", system-ui, sans-serif;
+  padding: 32px;
+  font-size: 18px;
+}
+
+.panel {
+  width: min(980px, 100%);
+  padding: 32px 30px;
+  background: radial-gradient(circle at 20% 20%, rgba(6, 182, 212, 0.08), transparent 55%),
+              radial-gradient(circle at 80% 0%, rgba(249, 115, 22, 0.08), transparent 45%),
+              var(--card);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  animation: floatIn 0.8s ease both;
+}
+
+h1, h2 { margin: 0 0 12px; letter-spacing: -0.5px; font-size: clamp(1.9rem, 2vw + 1rem, 2.5rem); }
+p { margin: 0 0 16px; color: var(--muted); line-height: 1.75; font-size: 1.08rem; }
+
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 8px; box-shadow: 0 0 0 5px rgba(6, 182, 212, 0.15); }
+
+.slide-body { white-space: pre-line; font-size: 1.08rem; }
+.slide-steps { margin-top: 18px; display: grid; gap: 10px; }
+.step-chip { padding: 12px 14px; background: rgba(255, 255, 255, 0.06); border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.08); color: var(--text); font-size: 1.02rem; }
+
+.splash-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+
+button { padding: 12px 16px; border: none; border-radius: 12px; font-weight: 700; cursor: pointer; transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease; }
+.cta { background: linear-gradient(120deg, var(--accent), #ffb347); color: #0f172a; box-shadow: 0 10px 30px rgba(249, 115, 22, 0.4); }
+.cta:hover { transform: translateY(-1px); filter: brightness(1.05); }
+.ghost { background: rgba(255, 255, 255, 0.06); color: var(--text); border: 1px solid rgba(255, 255, 255, 0.12); }
+.ghost:hover { transform: translateY(-1px); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25); }
+
+@keyframes floatIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 720px) { body { padding: 22px; } .panel { padding: 24px; } }

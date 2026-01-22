@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>PoliChat – Scenario</title>
+		<script type="module">import { requireAuth } from './auth.js'; requireAuth();</script>
+		<link rel="stylesheet" href="styles/access.css" />
+		<link rel="stylesheet" href="styles/scenario.css" />
+	</head>
+	<body>
+		<main class="chat-main">
+			<div class="chat-container">
+				<div id="messages" class="chat-messages" role="log" aria-live="polite"></div>
+				<div class="chat-footer">
+          <div id="options" class="chat-options" aria-label="Response options" style="display:none;"></div>
+					<div class="input-row">
+						<div id="chatInput" class="chat-input" tabindex="0" readonly aria-readonly="true">Select a response…</div>
+						<button id="sendBtn" class="btn send-btn" disabled>Send</button>
+						<button id="finishAssessmentBtn" class="btn primary" style="display:none;">Finish Assessment</button>
+					</div>
+				</div>
+			</div>
+			<div class="chat-progress">
+				<div class="progress-card">
+					<h2>Progress</h2>
+					<div class="bars" id="progressBars"></div>
+					<div class="count" id="scenarioCount"></div>
+				</div>
+			</div>
+		</main>
+		<div id="feedback" class="feedback hidden" role="dialog" aria-modal="true">
+			<div class="feedback-card">
+				<h3>Feedback</h3>
+				<div class="indicators">
+					<div class="group">
+						<span class="label">Met</span>
+						<div id="metIndicators" class="chips"></div>
+					</div>
+					<div class="group">
+						<span class="label">Missed</span>
+						<div id="missedIndicators" class="chips"></div>
+					</div>
+				</div>
+				<p id="feedbackTip" class="tip"></p>
+				<div class="feedback-actions">
+					<button id="feedbackClose" class="btn primary">Continue</button>
+				</div>
+			</div>
+		</div>
+		<div id="overlay" class="overlay hidden"></div>
+		<script src="scenario-data.js"></script>
+		<script src="scenario.js"></script>
+	</body>
+</html>

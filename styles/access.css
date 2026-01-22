@@ -1,0 +1,142 @@
+/* Splash-style button standardization */
+.btn, button, input[type="button"], input[type="submit"] {
+  padding: 12px 16px;
+  border: none;
+  border-radius: 12px !important;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 1.08em;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+  outline: none;
+}
+.btn.cta, button.cta, input[type="button"].cta, input[type="submit"].cta,
+.btn.primary, button.primary, input[type="button"].primary, input[type="submit"].primary,
+button:not(.ghost):not(.secondary):not(.option-btn):not(.ghost):not(.secondary):not([class*="ghost"]):not([class*="secondary"]):not([class*="option-btn"]) {
+  background: linear-gradient(120deg, var(--accent), #ffb347) !important;
+  color: #0f172a !important;
+  box-shadow: 0 10px 30px rgba(249, 115, 22, 0.4) !important;
+}
+.btn.cta:hover, button.cta:hover, input[type="button"].cta:hover, input[type="submit"].cta:hover,
+.btn.primary:hover, button.primary:hover, input[type="button"].primary:hover, input[type="submit"].primary:hover,
+button:not(.ghost):not(.secondary):not(.option-btn):not(.ghost):not(.secondary):not([class*="ghost"]):not([class*="secondary"]):not([class*="option-btn"]):hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+.btn.ghost, button.ghost, input[type="button"].ghost, input[type="submit"].ghost,
+.btn.secondary, button.secondary, input[type="button"].secondary, input[type="submit"].secondary {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: none;
+}
+.btn.ghost:hover, button.ghost:hover, input[type="button"].ghost:hover, input[type="submit"].ghost:hover,
+.btn.secondary:hover, button.secondary:hover, input[type="button"].secondary:hover, input[type="submit"].secondary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+}
+:root {
+  --bg: linear-gradient(145deg, #0f172a, #0b2340);
+  --card: #0f172a;
+  --muted: #9fb3c8;
+  --accent: #f97316;
+  --accent-2: #06b6d4;
+  --text: #e2e8f0;
+  --shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
+  --radius: 18px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Space Grotesk", "Manrope", system-ui, sans-serif;
+  padding: 32px;
+}
+
+.panel {
+  width: min(460px, 100%);
+  padding: 32px 30px;
+  background: radial-gradient(circle at 20% 20%, rgba(6, 182, 212, 0.08), transparent 55%),
+              radial-gradient(circle at 80% 0%, rgba(249, 115, 22, 0.08), transparent 45%),
+              var(--card);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  animation: floatIn 0.8s ease both;
+}
+
+h1 { margin: 0 0 12px; letter-spacing: -0.5px; }
+p { margin: 0 0 16px; color: var(--muted); line-height: 1.6; }
+
+form { display: grid; gap: 14px; margin-top: 10px; }
+label { font-size: 0.95rem; color: var(--muted); }
+
+input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  font-size: 1rem;
+  transition: border 0.2s ease, transform 0.15s ease;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--accent-2);
+  transform: translateY(-1px);
+  box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.2);
+}
+
+button {
+  padding: 12px 16px;
+  border: none;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.cta {
+  width: 100%;
+  background: linear-gradient(120deg, var(--accent), #ffb347);
+  color: #0f172a;
+  box-shadow: 0 10px 30px rgba(249, 115, 22, 0.4);
+}
+
+.cta:hover { transform: translateY(-1px); filter: brightness(1.05); }
+
+.ghost {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.ghost:hover { transform: translateY(-1px); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25); }
+
+.actions { display: grid; gap: 10px; margin-top: 12px; }
+
+.secondary {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: var(--radius);
+  padding: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  margin-top: 14px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+@keyframes floatIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 520px) { body { padding: 22px; } .panel { padding: 26px 24px; } }

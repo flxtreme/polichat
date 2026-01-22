@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PoliChat – Splash</title>
+    <script type="module">import { requireAuth } from './auth.js'; requireAuth();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles/splash.css">
+</head>
+<body>
+  <section class="panel" aria-live="polite">
+    <div class="pill-row" style="display:none;"></div>
+    <h2 id="slide-title">Welcome to PoliChat! <span id="slide-counter" style="display:none;"></span></h2>
+    <p class="slide-body" id="slide-body">Loading…</p>
+    <div class="slide-steps" id="slide-steps"></div>
+    <div class="splash-footer">
+      <button class="ghost" type="button" id="back-btn">Back</button>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <button class="ghost" type="button" id="skip-btn" style="display:none;">Skip</button>
+        <button class="cta" type="button" id="next-btn">Next</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="./splash-data.js"></script>
+  <script>
+    // Hide skip button if coming from dashboard new assessment
+    const skipBtn = document.getElementById("skip-btn");
+    if (sessionStorage.getItem('hideSplashSkip') === '1') {
+      skipBtn.style.display = 'none';
+      sessionStorage.removeItem('hideSplashSkip');
+    } else {
+      skipBtn.style.display = '';
+      skipBtn.addEventListener("click", () => {
+        window.location.href = "dashboard.html";
+      });
+    }
+    const slides = Array.isArray(window.splashSlides) ? window.splashSlides : [];
+    const fallbackPoints = {
+      "The Four Key Qualities": [
+        '<span class="dot" style="background: #06b6d4;"></span><strong>Conciseness</strong> – Communicate your message clearly and briefly. Avoid extra words, long sentences, or unnecessary details. Being concise helps the person you are chatting with understand your message quickly.',
+        '<span class="dot" style="background: #f97316;"></span><strong>Directness</strong> – Be clear and straightforward in your communication. State your purpose, request, or question so there’s no room for misunderstanding. Being direct helps the conversation flow efficiently.',
+        '<span class="dot" style="background: #22c55e;"></span><strong>Politeness</strong> – Show respect and consideration for the person you are communicating with. Use courteous language, greetings, and expressions of gratitude. Politeness ensures your message is received positively.',
+        '<span class="dot" style="background: #c084fc;"></span><strong>Clearness</strong> – Make your message easy to understand. Organize your thoughts, use simple language, and avoid ambiguity. Clear messages reduce confusion and make communication smooth.'
+      ]
+    };
+    const titleEl = document.getElementById("slide-title");
+    const bodyEl = document.getElementById("slide-body");
+    const stepsEl = document.getElementById("slide-steps");
+    const counterEl = document.getElementById("slide-counter");
+    const backBtn = document.getElementById("back-btn");
+    const nextBtn = document.getElementById("next-btn");
+    const backAccess = document.getElementById("back-access");
+    let current = 0;
+
+
+    const render = (index) => {
+      const slide = slides[index] || slides[0];
+      if (!slide) return;
+      titleEl.textContent = slide.title;
+      bodyEl.innerHTML = slide.body;
+      counterEl.textContent = `Slide ${index + 1} / ${slides.length}`;
+      stepsEl.innerHTML = "";
+      const points = (slide.points && slide.points.length) ? slide.points : (fallbackPoints[slide.title] || []);
+      points.forEach((pt) => {
+        const chip = document.createElement("div");
+        chip.className = "step-chip";
+        chip.innerHTML = pt;
+        stepsEl.appendChild(chip);
+      });
+      backBtn.disabled = index === 0;
+      nextBtn.textContent = index === slides.length - 1 ? "Start Assessment" : "Next";
+    };
+
+    backBtn.addEventListener("click", () => {
+      if (current > 0) {
+        current -= 1;
+        render(current);
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (current < slides.length - 1) {
+        current += 1;
+        render(current);
+      } else {
+        // Redirect to scenarios page on finish (relative for static files)
+        window.location.href = "scenario.html";
+      }
+    });
+
+    render(current);
+  </script>
+</body>
+</html>

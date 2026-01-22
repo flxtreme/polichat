@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PoliChat – Dashboard</title>
+
+  <script type="module">
+    import { requireAuth } from './auth.js';
+    requireAuth();
+  </script>
+
+  <link rel="stylesheet" href="styles/access.css" />
+  <link rel="stylesheet" href="styles/scenario.css" />
+  <link rel="stylesheet" href="styles/dashboard.css" />
+</head>
+<body>
+  <div class="dashboard-container">
+    <h2>Dashboard</h2>
+
+    <div class="dashboard-summary">
+      Welcome to your PoliChat dashboard. Review your indicator results and focus on what to improve next.
+    </div>
+
+    <div class="dashboard-card">
+      <h3>Communication Indicators</h3>
+
+      <div id="indicatorProgress" class="indicator-card-grid"></div>
+
+      <div id="dashboardTips" class="indicator-card-tip"></div>
+    </div>
+
+    <button class="dashboard-btn" id="startAssessmentBtn">
+      Start New Assessment
+    </button>
+  </div>
+
+  <script src="dashboard.js"></script>
+  <script>
+    document.getElementById('startAssessmentBtn').addEventListener('click', () => {
+      sessionStorage.setItem('hideSplashSkip', '1');
+      window.location.href = 'splash.html';
+    });
+  </script>
+</body>
+</html>

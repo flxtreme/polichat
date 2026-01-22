@@ -1,0 +1,117 @@
+/* dashboard.css - Styles for the dashboard page */
+
+.dashboard-container {
+  max-width: 900px;
+  margin: 3rem auto;
+  background: radial-gradient(circle at 20% 20%, rgba(6, 182, 212, 0.08), transparent 55%),
+              radial-gradient(circle at 80% 0%, rgba(249, 115, 22, 0.08), transparent 45%),
+              var(--card, #0f172a);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 1.2em;
+  box-shadow: var(--shadow);
+  padding: 2.2em 2em 2.5em 2em;
+  color: var(--text, #e2e8f0);
+}
+/* Dashboard card */
+.dashboard-card {
+  width: 100%;
+  max-width: 920px;
+  margin: 1.5rem auto;
+  padding: 1.2rem 1.4rem;
+  border-radius: 16px;
+  background: #0f172a;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  color: #f8fafc;
+}
+
+/* Card title */
+.dashboard-card h3 {
+  margin: 0 0 1rem 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+/* Grid */
+.indicator-card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.8rem;
+  width: 100%;
+  margin-bottom: 0.8rem;
+}
+
+/* Each indicator */
+.indicator-card-item {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  padding: 0.8rem;
+  text-align: center;
+}
+
+.indicator-svg {
+  width: 50px;
+  height: 50px;
+  margin: 0 auto;
+}
+
+.indicator-card-item circle.bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.15);
+  stroke-width: 6;
+}
+
+.indicator-card-item circle.progress {
+  fill: none;
+  stroke: #06b6d4;
+  stroke-width: 6;
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+
+.indicator-card-item.lowest circle.progress {
+  stroke: #f97316;
+}
+
+.indicator-value {
+  margin-top: 0.4rem;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.indicator-label {
+  margin-top: 0.2rem;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Tips */
+.indicator-card-tip {
+  margin-top: 1rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+/* Button */
+.dashboard-btn {
+  display: block;
+  margin: 1.5rem auto;
+  padding: 0.9rem 1.4rem;
+  background: #06b6d4;
+  color: #0f172a;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Responsive */
+@media (max-width: 760px) {
+  .indicator-card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
